@@ -30,6 +30,7 @@ export interface Stream {
   behaviorHints?: {
     notWebReady?: boolean; // True = can't play in browser
     bingeGroup?: string;   // Groups streams for Stremio auto-play/binge watching
+    indexer?: string;      // Read by aggregators such as AIOStreams to label the source indexer
   };
 }
 
