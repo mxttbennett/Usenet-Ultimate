@@ -153,6 +153,7 @@ export function buildStreams(ctx: StreamBuildContext): StreamBuildOutput {
     const edition = parseEdition(result.title);
     const language = parseLanguage(result.title);
     const indexer = result.indexerName;
+    const indexerHint = indexer ? { indexer } : {};
 
     // Calculate age from pubDate
     const age = formatAge(result.pubDate, now);
@@ -247,7 +248,7 @@ export function buildStreams(ctx: StreamBuildContext): StreamBuildOutput {
         name: streamName,
         title: streamTitle,
         url: tileUrl,
-        behaviorHints: { notWebReady: false, bingeGroup },
+        behaviorHints: { notWebReady: false, bingeGroup, ...indexerHint },
       });
       libraryStreamIndices.push({
         originalIndex: streamIndex,
@@ -293,6 +294,7 @@ export function buildStreams(ctx: StreamBuildContext): StreamBuildOutput {
           behaviorHints: {
             notWebReady: false,
             bingeGroup,
+            ...indexerHint,
           },
         });
       } else {
@@ -303,6 +305,7 @@ export function buildStreams(ctx: StreamBuildContext): StreamBuildOutput {
           behaviorHints: {
             notWebReady: true,
             bingeGroup,
+            ...indexerHint,
           },
         });
       }
@@ -327,6 +330,7 @@ export function buildStreams(ctx: StreamBuildContext): StreamBuildOutput {
         behaviorHints: {
           notWebReady: false,  // CDN URL is directly streamable
           bingeGroup,
+          ...indexerHint,
         },
       });
     } else if (config.streamingMode === 'nzbdav') {
@@ -357,7 +361,7 @@ export function buildStreams(ctx: StreamBuildContext): StreamBuildOutput {
         name: streamName,
         title: streamTitle,
         url: `${base}?t=${tileT}`,
-        behaviorHints: { notWebReady: false, bingeGroup },
+        behaviorHints: { notWebReady: false, bingeGroup, ...indexerHint },
       });
     } else {
       streams.push({
@@ -367,6 +371,7 @@ export function buildStreams(ctx: StreamBuildContext): StreamBuildOutput {
         behaviorHints: {
           notWebReady: true,  // Native mode requires external NZB client
           bingeGroup,
+          ...indexerHint,
         },
       });
     }
